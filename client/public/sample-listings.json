@@ -1,0 +1,6 @@
+[
+  {"id":"garden-town","title":"Garden Town student hostel","type":"Hostel","city":"Lahore","area":"Garden Town","university":"Punjab University","rent":18000,"available":3,"amenities":["WiFi","Mess","Generator backup"]},
+  {"id":"johar-town","title":"Private room near campus","type":"Private Room","city":"Lahore","area":"Johar Town","university":"UCP","rent":24000,"available":1,"amenities":["Attached bathroom","Furnished"]},
+  {"id":"h13-share","title":"Shared room in H-13","type":"Shared Room","city":"Islamabad","area":"H-13","university":"NUST","rent":15000,"available":2,"amenities":["WiFi","Laundry"]},
+  {"id":"gulshan","title":"Gulshan student residence","type":"Hostel","city":"Karachi","area":"Gulshan-e-Iqbal","university":"University of Karachi","rent":16500,"available":0,"amenities":["Mess","Laundry"]}
+]
