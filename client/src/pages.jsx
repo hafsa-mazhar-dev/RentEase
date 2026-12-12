@@ -2,6 +2,8 @@ import React from 'react';
 import { Form, Link, Outlet, useLoaderData, useLocation, useNavigation, useParams, useRevalidator, useSearchParams } from 'react-router-dom';
 import { filterListings, formatRent, propertyTypes } from './catalogue.js';
 
+import Footer from './components/layout/Footer.jsx';
+
 export function Shell() {
   const navigation = useNavigation();
   return <>
@@ -9,7 +11,7 @@ export function Shell() {
       <Link className="brand" to="/">RentEase</Link><Link to="/listings">Browse listings</Link>
     </nav></header>
     <main><Outlet /></main>
-    <footer>Development preview · Sample properties</footer>
+    <Footer locationParam="q" typeParam="type" />
     <div role="status" className="visually-hidden">{navigation.state === 'loading' ? 'Loading listings…' : ''}</div>
   </>;
 }
