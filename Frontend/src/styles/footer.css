@@ -1,0 +1,86 @@
+.rental-footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #392c25;
+  color: #fff8ee;
+  border-top: 3px solid #aa6549;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.rental-footer-inner {
+  max-width: 1120px;
+  width: calc(100% - 32px);
+  margin: 0 auto;
+}
+
+.rental-footer-columns {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr 1.2fr;
+  gap: clamp(24px, 4vw, 56px);
+  padding: 48px 0 36px;
+}
+
+.rental-footer h2 {
+  max-width: 16ch;
+  margin: 0 0 12px;
+  font: 400 clamp(25px, 2.5vw, 34px)/1.15 Georgia, serif;
+  color: inherit;
+}
+
+.rental-footer h3 {
+  margin: 0 0 10px;
+  color: #f0c8ab;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.rental-footer p {
+  margin: 0;
+  color: #e3d8cb;
+  line-height: 1.55;
+  font-size: 0.9375rem;
+}
+
+.rental-footer-nav {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.rental-footer ul { margin: 0; padding: 0; list-style: none; }
+.rental-footer a, .rental-footer summary {
+  padding: 5px 0;
+  color: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.rental-footer a { display: inline-block; text-decoration: none; }
+.rental-footer a:hover, .rental-footer summary:hover { text-decoration: underline; }
+.rental-footer :focus-visible { outline: 2px solid #ffd0ac; outline-offset: 3px; }
+.rental-footer-help details + details { border-top: 1px solid #68584c; }
+.rental-footer-help p { padding: 3px 0 12px; }
+.rental-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-top: 1px solid #68584c;
+  color: #ddcfc1;
+}
+.rental-footer-bottom small { font-size: 0.8125rem; }
+
+@media (max-width: 850px) {
+  .rental-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .rental-footer-columns { padding: 32px 0 24px; gap: 24px 16px; }
+  .rental-footer-about, .rental-footer-help { grid-column: 1 / -1; }
+  .rental-footer a, .rental-footer summary { padding-block: 10px; }
+  .rental-footer-bottom { flex-direction: column; }
+}

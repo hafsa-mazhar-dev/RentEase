@@ -1,0 +1,86 @@
+.home-page {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: #faf5eb;
+  color: #392b23;
+  color-scheme: light;
+  text-align: left;
+}
+
+.home-page .home-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.home-page .intro-label {
+  color: #79432e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.home-page h1 {
+  margin: 0.75rem 0 1rem;
+  color: inherit;
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.home-page .home-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-top-left-radius: 24% 30%;
+}
+
+.home-page form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.home-page label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.home-page input,
+.home-page select,
+.home-page button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #b5a590;
+  border-radius: 0.4rem;
+  background: #fffcf6;
+  color: inherit;
+  font: inherit;
+}
+
+.home-page button {
+  border-color: #a34e33;
+  background: #a34e33;
+  color: #fffaf1;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .home-page .home-intro,
+  .home-page form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

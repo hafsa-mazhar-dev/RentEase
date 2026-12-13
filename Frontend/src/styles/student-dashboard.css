@@ -1,0 +1,114 @@
+#root:has(> .student-dashboard) {
+  width: 100%;
+  border: 0;
+}
+
+.student-dashboard {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(2rem, 6vw, 5rem) max(5vw, calc((100% - 1120px) / 2));
+  background: #faf5eb;
+  color: #392b23;
+  text-align: left;
+}
+
+.student-dashboard h1,
+.student-dashboard h2 {
+  color: inherit;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.student-dashboard h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.student-dashboard .search-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.student-dashboard h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.student-dashboard .search-card a {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.4rem;
+  background: #a34e33;
+  color: #fffaf1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.student-dashboard .search-card a:focus-visible {
+  outline: 2px solid #79432e;
+  outline-offset: 3px;
+}
+
+.student-dashboard .saved-places {
+  margin-top: 2rem;
+}
+
+.student-dashboard .saved-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-dashboard .saved-card {
+  overflow: hidden;
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.student-dashboard .saved-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.student-dashboard .saved-card > div {
+  padding: 1.25rem;
+}
+
+.student-dashboard .saved-card h3 {
+  margin: 0 0 0.5rem;
+  font: 400 1.35rem/1.2 Georgia, serif;
+}
+
+.student-dashboard .saved-card a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+.student-dashboard .saved-rent {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .student-dashboard .saved-list {
+    grid-template-columns: 1fr;
+  }
+
+  .student-dashboard .search-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
