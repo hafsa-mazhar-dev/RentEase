@@ -1,0 +1,193 @@
+.listings-page {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  color-scheme: light;
+  background: #faf5eb;
+  color: #392b23;
+  text-align: left;
+}
+
+.listings-page h1,
+.listings-page h2 {
+  color: inherit;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.listings-page h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.listings-page h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.listings-page .listings-layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.listings-page .filter-panel,
+.listings-page .listing-card {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.listings-page form {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.listings-page label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.listings-page input:not([type="checkbox"]),
+.listings-page select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #b5a590;
+  border-radius: 0.4rem;
+  background: #fffcf6;
+  color: inherit;
+  font: inherit;
+}
+
+.listings-page form > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.listings-page input[type="checkbox"] {
+  margin: 0;
+  accent-color: #93472f;
+}
+
+.listings-page button[type="submit"] {
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #a34e33;
+  color: #fffaf1;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.listings-page a {
+  color: #79432e;
+  text-underline-offset: 0.15em;
+}
+
+.listings-page .listing-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listings-page .listing-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.listings-page .listing-photo {
+  width: 33%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.listings-page .listing-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.listings-page .listing-card h2 a {
+  color: inherit;
+}
+
+.listings-page .listing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.listings-page .listing-rent {
+  font-weight: 600;
+}
+
+.listing-card .listing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.listing-card .save-button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #b5a590;
+  border-radius: 0.4rem;
+  background: #fffcf6;
+  color: #392b23;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.listing-card .save-button[aria-pressed="true"] {
+  background: #f5e8d5;
+  border-color: #715340;
+}
+
+.listing-card .view-room-link {
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.4rem;
+  background: #a34e33;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listings-page :focus-visible {
+  outline: 2px solid #79432e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .listings-page .listings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .listings-page .listing-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .listings-page .listing-photo {
+    width: 100%;
+  }
+}

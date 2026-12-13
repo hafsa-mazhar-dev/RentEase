@@ -1,0 +1,171 @@
+.listing-details-page {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: #faf5eb;
+  color: #392b23;
+  text-align: left;
+  color-scheme: light;
+}
+
+.listing-details-page > a {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.listing-details-page a {
+  color: #79432e;
+  text-underline-offset: 0.15em;
+}
+
+.listing-details-page h1,
+.listing-details-page h2 {
+  color: inherit;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.listing-details-page h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.listing-details-page .room-location {
+  margin: 0 0 1.5rem;
+  color: #685447;
+}
+
+.listing-details-page .room-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: clamp(12rem, 32vw, 24rem);
+  margin-bottom: 1.5rem;
+}
+
+.listing-details-page .with-extra-photos {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.listing-details-page .with-extra-photos .room-photo {
+  grid-row: span 2;
+}
+
+.listing-details-page .room-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.65rem;
+  object-fit: cover;
+}
+
+.listing-details-page .room-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.listing-details-page h2 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.listing-details-page ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc outside;
+}
+
+.listing-details-page .rent-card {
+  padding: 1.25rem;
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.listing-details-page .rent-card h2 {
+  margin-top: 0;
+}
+
+.listing-details-page .rent-card h2 + p {
+  font-weight: 600;
+}
+
+.listing-details-page .rent-card p + p {
+  margin-top: 0.75rem;
+}
+
+.listing-details-page .booking-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.4rem;
+  background: #a34e33;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listing-details-page .related-listings {
+  margin-top: 2rem;
+}
+
+.listing-details-page .related-listings ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-details-page .related-listings .listing-card {
+  padding: 1rem;
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.listing-details-page .related-listings .listing-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.listing-details-page .related-listings .listing-card h2 {
+  margin-top: 0;
+}
+
+.listing-details-page .related-listings .listing-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .listing-details-page .with-extra-photos {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: clamp(12rem, 40vw, 18rem) clamp(6rem, 20vw, 9rem);
+  }
+
+  .listing-details-page .with-extra-photos .room-photo {
+    grid-row: 1;
+    grid-column: span 2;
+  }
+
+  .listing-details-page .related-listings ul,
+  .listing-details-page .room-summary {
+    grid-template-columns: 1fr;
+  }
+}
