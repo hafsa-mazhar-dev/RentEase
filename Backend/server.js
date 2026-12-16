@@ -17,6 +17,19 @@ app.get("/api/listings", async (req, res) => {
   }
 });
 
+app.get("/api/listings/:id", async (req, res) => {
+  try {
+    const listing = await Listing.findOne({ id: req.params.id }).select("-_id -__v").lean();
+    if (!listing) {
+      return res.status(404).json({ message: "Listing not found" });
+    }
+
+    res.status(200).json(listing);
+  } catch {
+    res.status(500).json({ message: "Could not load listing" });
+  }
+});
+
 async function startServer() {
   let failureMessage = "Could not load the root .env file.";
 
