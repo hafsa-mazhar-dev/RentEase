@@ -1,10 +1,20 @@
 import express from "express";
 import mongoose from "mongoose";
+import Listing from "./models/Listing.js";
 
 const app = express();
 
 app.get("/api/health", (req, res) => {
   res.json({ message: "RentEase API is running" });
+});
+
+app.get("/api/listings", async (req, res) => {
+  try {
+    const listings = await Listing.find().select("-_id -__v").lean();
+    res.status(200).json(listings);
+  } catch {
+    res.status(500).json({ message: "Could not load listings" });
+  }
 });
 
 async function startServer() {
