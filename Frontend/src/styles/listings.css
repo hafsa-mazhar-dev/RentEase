@@ -145,7 +145,7 @@
   gap: 0.5rem;
 }
 
-.listing-card .save-button {
+.save-button {
   padding: 0.4rem 0.75rem;
   border: 1px solid #b5a590;
   border-radius: 0.4rem;
@@ -157,7 +157,23 @@
   cursor: pointer;
 }
 
-.listing-card .save-button[aria-pressed="true"] {
+.save-button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.rent-card .save-button {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+.favourites-error {
+  color: #79432e;
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.save-button[aria-pressed="true"] {
   background: #f5e8d5;
   border-color: #715340;
 }

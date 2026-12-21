@@ -1,6 +1,7 @@
 import React from 'react';
 import '../../styles/footer.css';
 
+const copyrightYear = new Date().getFullYear();
 const cities = ['Lahore', 'Islamabad', 'Karachi'];
 const roomTypes = [
   { label: 'Student hostels', value: 'Hostel' },
@@ -50,8 +51,7 @@ export default function Footer({ locationParam = 'location', typeParam = 'proper
         </div>
 
         <div className="rental-footer-bottom">
-          <small>© {new Date().getFullYear()} RentEase</small>
-          <small>Development preview · Sample properties</small>
+          <small>© {copyrightYear} RentEase</small>
         </div>
       </div>
     </footer>

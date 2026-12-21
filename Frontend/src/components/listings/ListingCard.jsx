@@ -1,16 +1,8 @@
-import { useState } from "react"
 import { Link } from "react-router-dom"
 import AvailabilityLabel from "./AvailabilityLabel.jsx"
-import { getSavedListingIds, toggleSavedListing } from "../../api/favouritesApi.js"
+import FavouriteButton from "./FavouriteButton.jsx"
 
-export default function ListingCard({ listing, detailsLink }) {
-  const [isSaved, setIsSaved] = useState(() => getSavedListingIds().includes(listing.id))
-
-  function handleSave() {
-    const savedIds = toggleSavedListing(listing.id)
-    setIsSaved(savedIds.includes(listing.id))
-  }
-
+export default function ListingCard({ listing, detailsLink, favourites }) {
   return (
     <li className="listing-card">
       {listing.image && (
@@ -26,9 +18,7 @@ export default function ListingCard({ listing, detailsLink }) {
         <div className="listing-footer">
           <p className="listing-rent">PKR {listing.rent.toLocaleString("en-PK")} / month</p>
           <div className="listing-actions">
-            <button type="button" className="save-button" aria-pressed={isSaved} onClick={handleSave}>
-              {isSaved ? "Saved" : "Save"}
-            </button>
+            <FavouriteButton listingId={listing.id} favourites={favourites} />
             <Link className="view-room-link" to={detailsLink}>View room →</Link>
           </div>
         </div>

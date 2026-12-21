@@ -1,0 +1,159 @@
+.admin-dashboard {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  background: #faf5eb;
+  color: #392b23;
+  overflow-wrap: anywhere;
+}
+
+.admin-dashboard h1 {
+  margin: 0 0 1.5rem;
+  color: inherit;
+  font: 400 clamp(2rem, 4vw, 3.5rem)/1.15 Georgia, serif;
+}
+
+.admin-dashboard ul {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-card {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  overflow: hidden;
+  background: #fffcf6;
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+}
+
+.review-photo {
+  position: relative;
+}
+
+.review-photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-photo span {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.18rem 0.75rem;
+  border-radius: 1rem;
+  background: #fce7d4;
+  color: #873c22;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.review-details {
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  font-size: 0.92rem;
+}
+
+.review-type {
+  color: #a34e33;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.review-details h2 {
+  margin: 0.25rem 0;
+  color: inherit;
+  font: 400 1.6rem/1.2 Georgia, serif;
+}
+
+.review-rent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0.8rem 0;
+  padding-block: 0.7rem;
+  border-block: 1px solid #e6dbcb;
+}
+
+.review-rent strong {
+  font-size: 1.05rem;
+}
+
+.review-details p + p {
+  margin-top: 0.35rem;
+}
+
+.review-rent p + p {
+  margin-top: 0;
+}
+
+.review-reason label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.review-reason textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  border: 1px solid #b5a590;
+  border-radius: 0.4rem;
+  font: 400 1rem var(--sans);
+  color: inherit;
+  background: #fffefb;
+}
+
+.admin-dashboard button {
+  margin: 1rem 0.65rem 0 0;
+  padding: 0.55rem 1.2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f0e7da;
+  color: inherit;
+}
+
+.admin-dashboard .approve {
+  background: #e5efde;
+  color: #345537;
+}
+
+.admin-dashboard .reject {
+  background: #f9e5df;
+  color: #92362e;
+}
+
+.admin-dashboard button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.admin-dashboard [role="alert"] {
+  margin-top: 0.75rem;
+  color: #92362e;
+}
+
+.admin-dashboard [role="status"] {
+  color: #345537;
+}
+
+@media (max-width: 720px) {
+  .review-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-photo {
+    aspect-ratio: 2 / 1;
+  }
+}

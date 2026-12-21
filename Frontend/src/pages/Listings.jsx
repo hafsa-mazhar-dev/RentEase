@@ -5,7 +5,7 @@ import ListingCard from "../components/listings/ListingCard.jsx"
 import SearchForm from "../components/search/SearchForm.jsx"
 import "../styles/listings.css"
 
-function ListingResults({ location, propertyType, maxRent, availableOnly, sort }) {
+function ListingResults({ location, propertyType, maxRent, availableOnly, sort, favourites }) {
   const { search } = useLocation()
   const [matches, setMatches] = useState(null)
   const [loadFailed, setLoadFailed] = useState(false)
@@ -29,7 +29,7 @@ function ListingResults({ location, propertyType, maxRent, availableOnly, sort }
     return () => controller.abort()
   }, [location, propertyType, maxRent, availableOnly, sort])
 
-  if (loadFailed) return <p role="alert">Could not load sample listings</p>
+  if (loadFailed) return <p role="alert">Could not load listings. Please try again.</p>
   if (!matches) return <p>Loading listings&hellip;</p>
   if (matches.length === 0) return <p>No matching properties</p>
 
@@ -44,6 +44,7 @@ function ListingResults({ location, propertyType, maxRent, availableOnly, sort }
           <ListingCard
             key={listing.id}
             listing={listing}
+            favourites={favourites}
             detailsLink={{ pathname: `/listings/${encodeURIComponent(listing.id)}`, search }}
           />
         ))}
@@ -52,7 +53,7 @@ function ListingResults({ location, propertyType, maxRent, availableOnly, sort }
   )
 }
 
-export default function Listings() {
+export default function Listings({ favourites }) {
   const [searchParams] = useSearchParams()
   const location = (searchParams.get("location") || "").trim()
   const propertyType = (searchParams.get("propertyType") || "").trim()
@@ -79,6 +80,7 @@ export default function Listings() {
         </section>
         <section aria-label="Search results">
           <ListingResults
+            favourites={favourites}
             location={location}
             propertyType={propertyType}
             maxRent={maxRent}

@@ -2,10 +2,11 @@ import { useEffect, useState } from "react"
 import { Link, useLocation, useParams } from "react-router-dom"
 import { getListingById, getListings } from "../api/listingsApi.js"
 import AvailabilityLabel from "../components/listings/AvailabilityLabel.jsx"
+import FavouriteButton from "../components/listings/FavouriteButton.jsx"
 import ListingCard from "../components/listings/ListingCard.jsx"
 import "../styles/listing-details.css"
 
-function RelatedListings({ listing }) {
+function RelatedListings({ listing, favourites }) {
   const { search } = useLocation()
   const [relatedListings, setRelatedListings] = useState([])
 
@@ -38,6 +39,7 @@ function RelatedListings({ listing }) {
           <ListingCard
             key={room.id}
             listing={room}
+            favourites={favourites}
             detailsLink={{ pathname: `/listings/${encodeURIComponent(room.id)}`, search }}
           />
         ))}
@@ -46,7 +48,7 @@ function RelatedListings({ listing }) {
   )
 }
 
-function ListingInfo({ id }) {
+function ListingInfo({ id, favourites }) {
   const [listing, setListing] = useState(undefined)
   const [loadFailed, setLoadFailed] = useState(false)
 
@@ -117,6 +119,7 @@ function ListingInfo({ id }) {
         <section className="rent-card">
           <h2>Monthly rent</h2>
           <p>PKR {listing.rent.toLocaleString("en-PK")} / month</p>
+          <FavouriteButton listingId={listing.id} favourites={favourites} />
           {listing.available > 0 ? (
             <>
               <p>Sign in to request this room.</p>
@@ -127,19 +130,19 @@ function ListingInfo({ id }) {
           )}
         </section>
       </div>
-      <RelatedListings listing={listing} />
+      <RelatedListings listing={listing} favourites={favourites} />
     </>
   )
 }
 
-export default function ListingDetails() {
+export default function ListingDetails({ favourites }) {
   const { id } = useParams()
   const { search } = useLocation()
 
   return (
     <main className="listing-details-page">
       <Link to={{ pathname: "/listings", search }}>Back to listings</Link>
-      <ListingInfo key={id} id={id} />
+      <ListingInfo key={id} id={id} favourites={favourites} />
     </main>
   )
 }

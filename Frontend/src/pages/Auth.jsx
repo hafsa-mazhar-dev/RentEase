@@ -1,9 +1,19 @@
 import { useState } from "react"
+import { useLocation, useNavigate } from "react-router-dom"
+import { loginUser, getCurrentUser } from "../api/authApi.js"
 import "../styles/auth.css"
 
-export default function Auth() {
+export default function Auth({ onLogin }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  let initialMessage = ""
+  if (location.state && location.state.sessionExpired) {
+    initialMessage = "Your session expired. Please sign in again."
+  }
+
   const [activeForm, setActiveForm] = useState("signIn")
-  const [message, setMessage] = useState("")
+  const [message, setMessage] = useState(initialMessage)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   function switchForm(nextForm) {
     if (activeForm !== nextForm) {
@@ -12,13 +22,115 @@ export default function Auth() {
     }
   }
 
-  function handleSubmit(event) {
+  async function handleSignIn(event) {
     event.preventDefault()
 
-    if (activeForm === "signIn") {
-      setMessage("Login preview only. No sign-in request has been sent.")
-    } else {
-      setMessage("Signup preview only. No account has been created.")
+    if (isSubmitting) {
+      return
+    }
+
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    const email = fields.get("email")
+    const password = fields.get("password")
+
+    setIsSubmitting(true)
+    setMessage("")
+
+    const failureMessage = "Could not sign in. Please try again."
+
+    try {
+      const response = await loginUser(email, password)
+
+      // The user may have switched to the signup form while waiting.
+      if (!form.isConnected) {
+        return
+      }
+
+      if (response.status === 400) {
+        setMessage("Please enter your email and password.")
+        return
+      }
+
+      if (response.status === 401) {
+        setMessage("Invalid email or password")
+        return
+      }
+
+      if (!response.ok) {
+        setMessage(failureMessage)
+        return
+      }
+
+      // The session tells us which account signed in.
+      const user = await getCurrentUser()
+      if (!form.isConnected) {
+        return
+      }
+
+      if (user === null) {
+        setMessage(failureMessage)
+        return
+      }
+
+      onLogin(user)
+
+      if (user.role === "student") {
+        navigate("/student")
+      } else if (user.role === "owner") {
+        navigate("/owner/listings")
+      } else if (user.role === "admin") {
+        navigate("/admin")
+      } else {
+        setMessage(failureMessage)
+      }
+    } catch {
+      if (form.isConnected) {
+        setMessage(failureMessage)
+      }
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  async function handleSignUp(event) {
+    event.preventDefault()
+
+    if (isSubmitting) return
+
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    const account = {
+      fullName: fields.get("fullName"),
+      email: fields.get("email"),
+      phone: fields.get("phone"),
+      role: fields.get("role"),
+      password: fields.get("password"),
+    }
+
+    setIsSubmitting(true)
+    setMessage("")
+    const failureMessage = "Could not create account. Please try again."
+    try {
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(account),
+      })
+
+      let resultMessage = failureMessage
+      if (response.status === 201) {
+        form.reset()
+        resultMessage = "Account created successfully"
+      } else if (response.status === 400 || response.status === 409) {
+        const result = await response.json()
+        resultMessage = result.message || failureMessage
+      }
+      if (form.isConnected) setMessage(resultMessage)
+    } catch {
+      if (form.isConnected) setMessage(failureMessage)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -57,7 +169,7 @@ export default function Auth() {
         {activeForm === "signIn" && (
           <>
             <h2>Login</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSignIn}>
               <div>
                 <label htmlFor="email">Email</label>
                 <input id="email" name="email" type="email" autoComplete="username" required />
@@ -66,7 +178,7 @@ export default function Auth() {
                 <label htmlFor="password">Password</label>
                 <input id="password" name="password" type="password" autoComplete="current-password" required />
               </div>
-              <button type="submit">Login</button>
+              <button type="submit" disabled={isSubmitting}>Login</button>
             </form>
           </>
         )}
@@ -74,7 +186,7 @@ export default function Auth() {
         {activeForm === "signUp" && (
           <>
             <h2 className="signup-heading">Make yourself at home.</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSignUp}>
               <fieldset className="role-options">
                 <legend>I’m joining as</legend>
                 <label>
@@ -102,7 +214,7 @@ export default function Auth() {
                 <label htmlFor="signupPassword">Password</label>
                 <input id="signupPassword" name="password" type="password" autoComplete="new-password" required />
               </div>
-              <button type="submit">Create account</button>
+              <button type="submit" disabled={isSubmitting}>Create account</button>
             </form>
           </>
         )}

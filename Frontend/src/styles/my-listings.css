@@ -1,0 +1,165 @@
+.my-listings {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  color: #392b23;
+  background: #faf5eb;
+}
+
+.my-listings .owner-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.my-listings .creation-message {
+  margin-bottom: 1rem;
+  color: #345537;
+}
+
+.my-listings h1 {
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(2rem, 4vw, 3.5rem)/1.15 Georgia, serif;
+}
+
+.my-listings .owner-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-listings .owner-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d9cdbc;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.my-listings img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.my-listings .approval-status {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  padding: 0.18rem 0.75rem;
+  border-radius: 1rem;
+  background: #fce7d4;
+  color: #873c22;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.my-listings .approval-status[data-status="Approved"] {
+  background: #e5efde;
+  color: #345537;
+}
+
+.my-listings .approval-status[data-status="Rejected"],
+.my-listings .rejection-reason {
+  background: #f9e5df;
+  color: #92362e;
+}
+
+.my-listings .rejection-reason {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.4rem;
+}
+
+.my-listings .rejection-reason strong {
+  display: block;
+}
+
+.my-listings .owner-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.my-listings .property-type {
+  color: #a34e33;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.my-listings h2 {
+  margin: 0.3rem 0;
+  font: 400 1.55rem/1.2 Georgia, serif;
+  color: inherit;
+}
+
+.my-listings .owner-rent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.my-listings .owner-rent strong {
+  font-size: 1.05rem;
+}
+
+.my-listings button,
+.my-listings .edit-property,
+.my-listings .owner-heading a {
+  padding: 0.55rem 1.2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #a34e33;
+  color: #fffaf1;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.my-listings .property-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.my-listings button,
+.my-listings .edit-property {
+  margin-top: 0.75rem;
+}
+
+.my-listings .delete-property {
+  background: #f9e5df;
+  color: #92362e;
+}
+
+.my-listings .delete-property:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.my-listings .delete-error {
+  margin-bottom: 1rem;
+  color: #92362e;
+}
+
+@media (max-width: 720px) {
+  .my-listings .owner-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

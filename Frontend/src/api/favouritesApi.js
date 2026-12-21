@@ -1,29 +1,37 @@
-const storageKey = "rentease-saved-listings"
-
-export function getSavedListingIds() {
-  try {
-    const storedList = localStorage.getItem(storageKey)
-    if (storedList === null) return []
-
-    const savedIds = JSON.parse(storedList)
-    if (Array.isArray(savedIds)) return savedIds
-  } catch {
-    return []
+function checkResponse(response) {
+  if (!response.ok) {
+    const error = new Error("Favourites request failed.")
+    error.status = response.status
+    throw error
   }
-
-  return []
 }
 
-export function toggleSavedListing(id) {
-  const savedIds = getSavedListingIds()
-  let updatedIds
+export async function getSavedListingIds(signal) {
+  const response = await fetch("/api/favourites", {
+    credentials: "include",
+    signal,
+  })
+  checkResponse(response)
 
-  if (savedIds.includes(id)) {
-    updatedIds = savedIds.filter((savedId) => savedId !== id)
-  } else {
-    updatedIds = [...savedIds, id]
+  const ids = await response.json()
+  if (!Array.isArray(ids)) {
+    throw new Error("Could not load favourites.")
   }
+  return ids
+}
 
-  localStorage.setItem(storageKey, JSON.stringify(updatedIds))
-  return updatedIds
+export async function addFavourite(id) {
+  const response = await fetch("/api/favourites/" + encodeURIComponent(id), {
+    method: "POST",
+    credentials: "include",
+  })
+  checkResponse(response)
+}
+
+export async function removeFavourite(id) {
+  const response = await fetch("/api/favourites/" + encodeURIComponent(id), {
+    method: "DELETE",
+    credentials: "include",
+  })
+  checkResponse(response)
 }

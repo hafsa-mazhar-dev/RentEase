@@ -1,6 +1,21 @@
 # RentEase
 
-## React frontend checkpoint
+## Deployment
+
+The live application uses the Express API at the repository root and the React app in `Frontend/`. Use Node.js 24.x.
+
+| Service | Root directory | Build | Start or output |
+| --- | --- | --- | --- |
+| Render Web Service | Repository root (leave blank) | `npm ci --omit=dev` | `npm start` |
+| Existing Vercel project (Vite) | `Frontend` | `npm run build` | `dist` |
+
+Set `MONGODB_URI` and `SESSION_SECRET` on Render. Use the existing Atlas application database and a stable secret across restarts. Allow the Render service's outbound IP ranges in Atlas. Render supplies `PORT` and sets `NODE_ENV` for production. Use `/api/health` as the health check path.
+
+Once Render supplies the service's HTTPS origin, add an external rewrite at the top of `Frontend/vercel.json`. Its source is `/api/:path*` and its destination is the actual Render origin followed by `/api/:path*`. Keep the React Router fallback last. Until this rule is added, the Vercel frontend cannot reach the API.
+
+For local development, the API reads the root `.env` when present and defaults to port 5000. Run `npm start` at the repository root and `npm run dev` in `Frontend/` after installing each directory's locked dependencies with `npm ci`. Vite proxies `/api` to the local server.
+
+## Earlier React frontend checkpoint (`client/`)
 
 The first development build supports searching fictional properties, filtering and sorting results, opening a property and returning to the same search. It runs locally without API credentials.
 
